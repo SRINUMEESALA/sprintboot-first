@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.http.HttpStatus;
 
 import com.example.firstproject.model.Book;
 import com.example.firstproject.service.BookServices;
@@ -72,6 +74,7 @@ public class BookController {
     }
 
      @DeleteMapping("h2/book/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteBookH2(@PathVariable("id") int id) {
         bookH2Service.deleteBook(id);
     }

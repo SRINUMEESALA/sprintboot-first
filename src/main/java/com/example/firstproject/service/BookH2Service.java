@@ -82,7 +82,6 @@ public class BookH2Service implements BookRepository {
     public void deleteBook(int id) {
         try {
             db.update("delete from book where id = ?", id);
-            throw new ResponseStatusException(HttpStatus.NO_CONTENT, "Book deleted successfully!");
         } catch (Exception e) {
             System.out.println(e);
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error deleting book");
