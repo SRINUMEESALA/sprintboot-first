@@ -1,10 +1,12 @@
-package com.example.firstproject;
+package com.example.firstproject.service;
 
 import java.util.*;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.example.firstproject.model.Book;
+import com.example.firstproject.repository.BookRepository;
 
 public class BookServices implements BookRepository {
     private HashMap<Integer, Book> hmap = new HashMap<>();

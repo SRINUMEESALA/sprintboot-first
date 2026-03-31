@@ -1,6 +1,8 @@
-package com.example.firstproject;
+package com.example.firstproject.repository;
 
 import java.util.*;
+
+import com.example.firstproject.model.Book;
 
 public interface BookRepository {
 
