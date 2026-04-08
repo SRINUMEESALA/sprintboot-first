@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import com.example.firstproject.model.Book;
 import com.example.firstproject.service.BookServices;
 import com.example.firstproject.service.BookH2Service;
+import com.example.firstproject.service.BookJpaService;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,6 +26,9 @@ public class BookController {
     @Autowired
     private BookH2Service bookH2Service;
 
+    @Autowired
+    private BookJpaService bookJpaService;
+
     @GetMapping("/books")
     public ArrayList<Book> getBooks() {
         // return bookServices.getBooks();
@@ -34,6 +38,11 @@ public class BookController {
     @GetMapping("/h2/books")
     public ArrayList<Book> getBooksH2() {
         return bookH2Service.getBooks();
+    }
+
+    @GetMapping("jpa/h2/books")
+    public ArrayList<Book> getBooksH2Jpa() {
+        return bookJpaService.getBooks();
     }
 
     @GetMapping("/book/{id}")
