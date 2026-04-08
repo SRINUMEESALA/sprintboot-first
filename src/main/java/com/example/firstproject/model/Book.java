@@ -16,7 +16,9 @@ public class Book {
     @Column(name = "imageurl")
     private String imageUrl;
 
-
+// Here we are creating a relationship between book and publisher on book.publisherId = publisher.publisherId
+// now, here below, publisher is complete corresponding row ie object from publisher table
+// when we create,update, we can only update columns of Book not publisher using booksJpaRepository though here we consider whole publisher object instead of publisher id as column.
     @ManyToOne
     @JoinColumn(name = "publisherid")
     private Publisher publisher;
