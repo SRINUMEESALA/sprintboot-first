@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.example.firstproject.model.Book;
 import com.example.firstproject.model.BookRowMapper;
+import com.example.firstproject.model.Publisher;
 import com.example.firstproject.repository.BookRepository;
 
 @Service
@@ -86,6 +87,12 @@ public class BookH2Service implements BookRepository {
             System.out.println(e);
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error deleting book");
         }
+    }
+
+    @Override
+    public Publisher getBookPublisher(int bookId) {
+        // skip
+        return null;
     }
 
 }
